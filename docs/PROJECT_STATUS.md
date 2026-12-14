@@ -1,6 +1,14 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-11-26 (Asia/Kolkata)
+Last reviewed: 2026-12-14 (Asia/Kolkata)
+
+### Latest production verification (14 December 2026)
+
+- Vercel production and the Render backend are live on commit `c88d4d6c2f27f03fa8098ef32552063db064fe64`; Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
+- Direct production checks at 11:38 UTC returned HTTP 200 for the home page, signup page, and database readiness endpoint. The scheduled smoke run on 13 December passed; no Vercel runtime error clusters or Render application errors/5xx requests were found in the prior 24 hours.
+- The owner confirms receiving the signup email OTP after configuring temporary Gmail SMTP. This confirms delivery only; code acceptance and completed signup are not yet confirmed. Do not send OTPs or SMTP credentials in chat.
+- Current aggregate database counts: 6 Auth users (5 email-confirmed), 4 profiles, 1 conversation, 20 messages, 3 Capsules, 0 professional updates, 0 organizations, 0 company-access requests, 0 jobs, and 0 applications. Counts contain no identifying information; the pending Auth user cannot be attributed to the OTP test.
+- **Release level remains controlled pilot.** Before broad promotion, confirm the OTP flow reaches a signed-in account, then have a genuine employer submit a company request and complete manual review, publish a real job, and verify the application, employer notification, and resume preview. Verify deletion/contact operations as well. These production flows require real owner/employer participation; do not seed fake users or public listings.
 
 ## Product direction
 
@@ -10,10 +18,10 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app. The latest production code release is Ready at commit `52997975cf6f8e6c2f0d7807f485df288e6ca0f8` (owner-scoped profile, Capsule, and resume media safeguards, account cleanup checks, signup consent, and legacy endpoint fixes).
-- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. Its latest backend application deployment is live at commit `52997975cf6f8e6c2f0d7807f485df288e6ca0f8`.
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app. The latest production code release is Ready at commit `c88d4d6c2f27f03fa8098ef32552063db064fe64` (production smoke monitoring with retries for free-tier cold starts).
+- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The currently live application deployment is commit `c88d4d6c2f27f03fa8098ef32552063db064fe64`.
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
-- **Health:** Production `/api/ready` returned HTTP 200 with database readiness after the latest release.
+- **Health:** Checked 2026-12-14 11:38 UTC: production home and signup pages returned HTTP 200; `/api/ready` returned HTTP 200 with database readiness. The scheduled smoke run [#49145388913](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/49145388913) passed on 2026-12-13. Vercel reported no runtime error clusters and Render returned no application-error or 5xx request logs in the preceding 24 hours.
 - **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. The latest workflow on PR #105 passed JavaScript checks for 65 files and all 31 backend tests; the same workflow passed on PRs #94, #96, #98, #100, #101, and #103. Coverage includes canonical resume PDF path checks for signing/export/deletion, owner-scoped profile/Capsule media paths, account export, deletion safeguards, readiness, messaging receipts, 6–10 digit email OTP input, employer resume access, employer application-notification recipients, and company review-notification events. The deletion tests cover policy guards; they do not execute a destructive deletion against production data.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
 - **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
