@@ -131,3 +131,6 @@ body[data-theme="dark"] .job-card:hover { border-color: #52617a; }
 .employer-entry strong{color:var(--primary);font-size:12px}
 .employer-entry strong span{margin-left:6px}
 body[data-theme="dark"] .employer-entry{color:var(--ink);background:#1b2535;border-color:#354156;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.empty-state p.empty-state-employer { max-width:440px; margin-top:12px; }
+.empty-state-employer-link { margin-top:14px; text-decoration:none; }
+.empty-state-employer-link:focus-visible { outline:3px solid rgba(37,99,235,.24); outline-offset:3px; }
