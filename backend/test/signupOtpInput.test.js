@@ -50,7 +50,7 @@ const signupRoute = fs.readFileSync(
 
 test('signup privacy consent version stays consistent across the page, shared auth, and API', () => {
   const pageVersion = signupHtml.match(/const policyVersion = '([^']+)'/)?.[1];
-  const sharedAuthVersion = authJs.match(/consent\\.policyVersion !== '([^']+)'/)?.[1];
+  const sharedAuthVersion = authJs.match(/consent[.]policyVersion !== '([^']+)'/)?.[1];
   const apiVersion = signupRoute.match(/REQUIRED_PRIVACY_POLICY_VERSION = '([^']+)'/)?.[1];
 
   assert.ok(pageVersion, 'signup page should declare its current privacy policy version');
