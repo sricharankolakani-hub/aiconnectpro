@@ -76,6 +76,12 @@ function renderJobs() {
     empty.appendChild(createText('p', '', jobs.length
       ? 'Try another keyword or adjust the type and location filters.'
       : 'New opportunities will appear here once companies publish listings.'));
+    if (!jobs.length) {
+      const employerNote = createText('p', 'empty-state-employer', 'Hiring? Register your organization and request manual verification before publishing the first opportunity.');
+      const employerLink = createText('a', 'btn btn--primary empty-state-employer-link', 'Register an organization');
+      employerLink.href = 'company-access.html';
+      empty.append(employerNote, employerLink);
+    }
     if (jobs.length) {
       const reset = createText('button', 'btn', 'Clear keyword search');
       reset.type = 'button';
