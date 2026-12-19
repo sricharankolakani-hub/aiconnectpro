@@ -44,7 +44,7 @@ export function profileIntentMetadata(intent = {}) {
 
 // SIGN UP
 export async function signUp(email, password, consent, profileIntent = {}) {
-  if (!consent?.acceptedAt || consent.policyVersion !== '2026-10-17') {
+  if (!consent?.acceptedAt || consent.policyVersion !== '2026-11-02') {
     throw new Error('Please agree to the current Privacy Policy before creating an account.');
   }
 
