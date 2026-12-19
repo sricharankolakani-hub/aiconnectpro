@@ -4,7 +4,7 @@ Last reviewed: 2026-12-19 (Asia/Kolkata)
 
 ### Latest production verification (19 December 2026)
 
-- Vercel production deployment `dpl_HKP9omU7HF8nFCRiVhkzK4AN7eyz` is Ready on commit `50f22fe93266a702b951e25e779e41775b82a09a` (PR #119; account-deletion route safeguard tests). The Render backend service is on the Free plan and was redeployed from that commit. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
+- Vercel production is Ready. The application-code baseline is commit `50f22fe93266a702b951e25e779e41775b82a09a` (PR #119; account-deletion route safeguard tests); a documentation-only status update was subsequently merged and published. The Render backend is live on the application-code baseline and uses the Free plan. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
 - Production `/api/ready` returned HTTP 200 at 21:05 UTC with `{"status":"ready","dependency":"database"}`. Render application/request logs for the preceding hour contained no error/fatal entries. Supabase checks completed with no critical findings; one warning remains because leaked-password protection is unavailable on the current Free plan.
 - The owner confirmed receiving the signup email OTP through temporary Gmail SMTP. This verifies delivery only; code acceptance and completion of signup still need confirmation. Do not share OTPs or SMTP credentials in chat.
 - Aggregate Auth counts last checked on 19 December were 6 users (5 email-confirmed, 1 awaiting verification); this cannot identify whether the pending account is the OTP test. No organizations, company requests, jobs, or applications were present in the last aggregate snapshot.
@@ -19,7 +19,7 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app. The current production deployment is Ready at commit `50f22fe93266a702b951e25e779e41775b82a09a` (PR #119; route safeguard tests). The Render backend is live on the Free plan and redeployed from this commit.
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready. The current application-code baseline is commit `50f22fe93266a702b951e25e779e41775b82a09a` (PR #119; route safeguard tests); the latest deployment also includes a documentation-only status update.
 - **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The current application deployment is commit `50f22fe93266a702b951e25e779e41775b82a09a`.
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
 - **Health:** Checked 2026-12-19 21:05 UTC: production `/api/ready` returned HTTP 200 with database readiness. Render application/request logs for the preceding hour contained no error/fatal entries. The post-merge production smoke run [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) passed on 2026-12-19: 17 pages, 24 local JS/CSS assets, and database readiness. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-19: Vercel is Ready at `50f22fe93266a702b951e25e779e41775b82a09a`; Render is live on the Free plan and redeployed from that commit; Supabase is ACTIVE_HEALTHY. `/api/ready` returned HTTP 200 with database readiness at 21:05 UTC. Project checks on the deployed commit passed, and the 17-page production smoke check passed. The owner confirms the signup OTP was received; acceptance is not yet confirmed.
+- Production rechecked on 2026-12-19: Vercel is Ready, with application-code baseline `50f22fe93266a702b951e25e779e41775b82a09a` plus a subsequently published documentation-only update; Render is live on the Free plan at the same application-code baseline; Supabase is ACTIVE_HEALTHY. `/api/ready` returned HTTP 200 with database readiness at 21:05 UTC. Project checks on the deployed commit passed, and the 17-page production smoke check passed. The owner confirms the signup OTP was received; acceptance is not yet confirmed.
