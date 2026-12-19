@@ -38,3 +38,24 @@ test('email verification input accepts 6 to 10 digit OTPs, including 8 digit cod
   assert.ok(!accepts.test('12345'), 'should reject fewer than six digits');
   assert.ok(!accepts.test('12345678901'), 'should reject more than ten digits');
 });
+
+const authJs = fs.readFileSync(
+  path.join(__dirname, '../../frontend/auth.js'),
+  'utf8'
+);
+const signupRoute = fs.readFileSync(
+  path.join(__dirname, '../routes/auth.js'),
+  'utf8'
+);
+
+test('signup privacy consent version stays consistent across the page, shared auth, and API', () => {
+  const pageVersion = signupHtml.match(/const policyVersion = '([^']+)'/)?.[1];
+  const sharedAuthVersion = authJs.match(/consent\\.policyVersion !== '([^']+)'/)?.[1];
+  const apiVersion = signupRoute.match(/REQUIRED_PRIVACY_POLICY_VERSION = '([^']+)'/)?.[1];
+
+  assert.ok(pageVersion, 'signup page should declare its current privacy policy version');
+  assert.ok(sharedAuthVersion, 'shared signup auth should validate a privacy policy version');
+  assert.ok(apiVersion, 'signup API should declare its current privacy policy version');
+  assert.equal(sharedAuthVersion, pageVersion, 'shared auth must accept the version shown by the signup page');
+  assert.equal(apiVersion, pageVersion, 'signup API and page must reference the same policy version');
+});
