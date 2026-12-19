@@ -1,11 +1,11 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-12-14 (Asia/Kolkata)
+Last reviewed: 2026-12-19 (Asia/Kolkata)
 
-### Latest production verification (14 December 2026)
+### Latest production verification (19 December 2026)
 
-- Vercel production and the Render backend are live on commit `c88d4d6c2f27f03fa8098ef32552063db064fe64`; Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
-- Direct production checks at 11:38 UTC returned HTTP 200 for the home page, signup page, and database readiness endpoint. The scheduled smoke run on 13 December passed; no Vercel runtime error clusters or Render application errors/5xx requests were found in the prior 24 hours.
+- Vercel production is Ready on commit `c21d48729b8f839b99cc216dc633675f2076f500`, which includes the employer onboarding link added in PR #113. The Render backend is live on `c88d4d6c2f27f03fa8098ef32552063db064fe64`; the frontend-only PR did not change backend code. Supabase project `yrjkkmvrmiieqozuvbqp` was last confirmed ACTIVE_HEALTHY on 14 December.
+- Direct production checks at 20:41 UTC returned HTTP 200 for `jobs.html`, `jobs.js`, `signup.html`, `company-access.html`, and `/api/ready` (database dependency ready). Unauthenticated `/api/jobs` returned 401 as expected for this protected endpoint. The production deploy for PR #113 is marked Ready.
 - The owner confirms receiving the signup email OTP after configuring temporary Gmail SMTP. This confirms delivery only; code acceptance and completed signup are not yet confirmed. Do not send OTPs or SMTP credentials in chat.
 - Current aggregate database counts: 6 Auth users (5 email-confirmed), 4 profiles, 1 conversation, 20 messages, 3 Capsules, 0 professional updates, 0 organizations, 0 company-access requests, 0 jobs, and 0 applications. Counts contain no identifying information; the pending Auth user cannot be attributed to the OTP test.
 - **Release level remains controlled pilot.** Before broad promotion, confirm the OTP flow reaches a signed-in account, then have a genuine employer submit a company request and complete manual review, publish a real job, and verify the application, employer notification, and resume preview. Verify deletion/contact operations as well. These production flows require real owner/employer participation; do not seed fake users or public listings.
@@ -18,10 +18,10 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app. The latest production code release is Ready at commit `c88d4d6c2f27f03fa8098ef32552063db064fe64` (production smoke monitoring with retries for free-tier cold starts).
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app. The latest production code release is Ready at commit `c21d48729b8f839b99cc216dc633675f2076f500` (employer registration action in empty job results). The Render backend remains live at `c88d4d6c2f27f03fa8098ef32552063db064fe64`.
 - **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The currently live application deployment is commit `c88d4d6c2f27f03fa8098ef32552063db064fe64`.
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
-- **Health:** Checked 2026-12-14 11:38 UTC: production home and signup pages returned HTTP 200; `/api/ready` returned HTTP 200 with database readiness. The scheduled smoke run [#49145388913](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/49145388913) passed on 2026-12-13. Vercel reported no runtime error clusters and Render returned no application-error or 5xx request logs in the preceding 24 hours.
+- **Health:** Checked 2026-12-19 20:41 UTC: production `jobs.html`, `jobs.js`, `signup.html`, and `company-access.html` returned HTTP 200; `/api/ready` returned HTTP 200 with database readiness; unauthenticated `/api/jobs` returned 401 as expected. The scheduled smoke run [#49145388913](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/49145388913) passed on 2026-12-13. Vercel reported no runtime error clusters and Render returned no application-error or 5xx request logs in the preceding 24 hours.
 - **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. The latest workflow on PR #105 passed JavaScript checks for 65 files and all 31 backend tests; the same workflow passed on PRs #94, #96, #98, #100, #101, and #103. Coverage includes canonical resume PDF path checks for signing/export/deletion, owner-scoped profile/Capsule media paths, account export, deletion safeguards, readiness, messaging receipts, 6–10 digit email OTP input, employer resume access, employer application-notification recipients, and company review-notification events. The deletion tests cover policy guards; they do not execute a destructive deletion against production data.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
 - **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
@@ -56,7 +56,7 @@ This is enough to confirm that the product has real accounts and some member act
 
 ## Known limits and owner checks
 
-- **Email delivery:** The owner reports saving temporary Gmail SMTP settings in Supabase and has now confirmed receiving a signup OTP. Delivery is confirmed for that test; acceptance of the code and completion of signup still need browser confirmation. The production database snapshot captured one account awaiting email confirmation, but aggregate counts cannot tie it to this test. Gmail SMTP is a temporary pilot setup. Never share OTPs or SMTP credentials in chat.
+- **Email delivery:** The owner reports saving temporary Gmail SMTP settings in Supabase and confirmed receiving a signup OTP on 2026-12-19. Delivery is confirmed for that test; acceptance of the code and completion of signup still need browser confirmation. The production database snapshot captured one account awaiting email confirmation, but aggregate counts cannot tie it to this test. Gmail SMTP is a temporary pilot setup. Never share OTPs or SMTP credentials in chat.
 - **Phone OTP:** Not configured because no SMS provider is connected and no paid subscription is authorized.
 - **Automated company verification:** No GST verification provider is configured; review remains manual.
 - **Calls:** No reliable calling service or TURN relay is configured.
@@ -91,4 +91,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-11-26: Vercel production and Render's backend are live at `52997975cf6f8e6c2f0d7807f485df288e6ca0f8`; Supabase is ACTIVE_HEALTHY. Production readiness returned HTTP 200 with database dependency, and the signup, Settings, and privacy-policy pages returned HTTP 200. GitHub Actions on PR #105 passed the full `npm test --prefix backend` workflow: JavaScript checks for 65 files and all 31 backend tests, including canonical resume PDF path and owner-scoped profile/Capsule media regressions.
+- Production rechecked on 2026-12-19: Vercel production is Ready at `c21d48729b8f839b99cc216dc633675f2076f500`; Render backend is live at `c88d4d6c2f27f03fa8098ef32552063db064fe64`; Supabase was last confirmed ACTIVE_HEALTHY on 2026-12-14. Production readiness returned HTTP 200 with database dependency; Jobs, Signup, and Organization registration pages/assets returned HTTP 200; unauthenticated protected jobs returned 401 as expected. PR #113 passed project checks (31 backend tests) and was merged. GitHub Actions on PR #105 passed the full `npm test --prefix backend` workflow: JavaScript checks for 65 files and all 31 backend tests, including canonical resume PDF path and owner-scoped profile/Capsule media regressions.
