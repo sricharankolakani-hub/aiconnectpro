@@ -11,6 +11,11 @@ const pagePaths = [
   "/messages.html",
   "/reels.html",
   "/jobs.html",
+  "/company-access.html",
+  "/post-job.html",
+  "/company-applications.html",
+  "/admin-company-requests.html",
+  "/admin-content-reports.html",
   "/privacy-policy.html",
 ];
 const failures = [];
