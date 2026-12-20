@@ -81,33 +81,6 @@ router.patch('/company-access-requests/:id', async (req, res) => {
     return res.status(403).json({ error: 'cannot_review_own_request' });
   }
 
-  if (request.organization_id) {
-    const verificationStatus = decision === 'approved' ? 'verified' : 'rejected';
-    const { error: organizationError } = await supabase
-      .from('organizations')
-      .update({
-        verification_status: verificationStatus,
-        verified_at: decision === 'approved' ? new Date().toISOString() : null,
-        verified_by: decision === 'approved' ? req.user.id : null,
-        updated_at: new Date().toISOString()
-      })
-      .eq('id', request.organization_id);
-    if (organizationError) {
-      console.error('Organization review update failed', organizationError);
-      return res.status(500).json({ error: 'organization_review_failed' });
-    }
-
-    const { error: membershipError } = await supabase
-      .from('organization_memberships')
-      .update({ status: decision === 'approved' ? 'active' : 'rejected', updated_at: new Date().toISOString() })
-      .eq('organization_id', request.organization_id)
-      .eq('user_id', request.requester_id);
-    if (membershipError) {
-      console.error('Organization membership review failed', membershipError);
-      return res.status(500).json({ error: 'membership_review_failed' });
-    }
-  }
-
   if (decision === 'approved' && !request.organization_id) {
     const { data: authData, error: userError } = await supabase.auth.admin.getUserById(request.requester_id);
     if (userError || !authData?.user) return res.status(404).json({ error: 'requester_not_found' });
@@ -145,19 +118,37 @@ router.patch('/company-access-requests/:id', async (req, res) => {
     }
   }
 
-  const { data: updated, error: updateError } = await supabase
-    .from('company_access_requests')
-    .update({
-      status: decision,
-      reviewed_at: new Date().toISOString(),
-      reviewed_by: req.user.id
-    })
-    .eq('id', request.id)
-    .eq('status', 'pending')
-    .select('id, status, reviewed_at')
-    .maybeSingle();
+  let updated;
+  if (request.organization_id) {
+    const { data, error: reviewError } = await supabase.rpc('review_company_access_request', {
+      p_request_id: request.id,
+      p_decision: decision,
+      p_reviewer_id: req.user.id
+    });
+    if (reviewError) {
+      if (reviewError.message === 'request_not_found') return res.status(404).json({ error: 'request_not_found' });
+      if (reviewError.message === 'request_already_reviewed') return res.status(409).json({ error: 'request_already_reviewed' });
+      if (reviewError.message === 'cannot_review_own_request') return res.status(403).json({ error: 'cannot_review_own_request' });
+      console.error('Atomic company request review failed', reviewError);
+      return res.status(500).json({ error: 'request_review_failed' });
+    }
+    updated = Array.isArray(data) ? data[0] : data;
+  } else {
+    const { data, error: updateError } = await supabase
+      .from('company_access_requests')
+      .update({
+        status: decision,
+        reviewed_at: new Date().toISOString(),
+        reviewed_by: req.user.id
+      })
+      .eq('id', request.id)
+      .eq('status', 'pending')
+      .select('id, status, reviewed_at')
+      .maybeSingle();
 
-  if (updateError) return res.status(500).json({ error: 'request_review_failed' });
+    if (updateError) return res.status(500).json({ error: 'request_review_failed' });
+    updated = data;
+  }
   if (!updated) return res.status(409).json({ error: 'request_already_reviewed' });
 
   const notification = buildCompanyReviewNotification({
