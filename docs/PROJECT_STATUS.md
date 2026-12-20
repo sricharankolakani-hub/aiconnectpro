@@ -1,12 +1,12 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-12-20 11:31 UTC (Asia/Kolkata)
+Last reviewed: 2026-12-20 20:00 UTC (Asia/Kolkata)
 
 ### Latest production verification (20 December 2026)
 
-- Latest Vercel production deployment observed at 11:24 UTC was Ready (`dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX`, docs-only commit after PR #133). The latest application-code change remains PR #130. Render deploy `dep-dcjqvr67bikc73fcbe50` is live on backend commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` on the Free plan.
-- At 11:31 UTC, a direct live smoke check returned HTTP 200 for all 21 HTML files present in `frontend/`, all 25 referenced local JS/CSS assets, and `/api/ready` with database readiness. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
-- PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions project check #361 passed JavaScript checks and all 45 backend tests. This is automated test evidence, not a real employer workflow test.
+- At 19:50 UTC, Vercel production deployment `dpl_G988avuyCHDGKDuS7aQ5tPHcBzra` was Ready on `bedfabc8a7eda6519f795434267fdc758883fc43` (PR #135). Render deploy `dep-dck32n67bikc73fmadug` is live on the same commit and remains on the Free plan.
+- At 19:50 UTC, a direct production smoke check passed for 17 HTML pages, 24 referenced local JS/CSS assets, and `/api/ready` with database readiness. Vercel's recent runtime-error check found no errors.
+- PR #135 upgraded Puppeteer and UUID, added a Yarn v1 lockfile matching Render's install, and fixed CI to install from that lockfile. GitHub Actions passed syntax checks and all 46 backend tests, including real headless Chrome PDF rendering. Production dependency audit found no known vulnerabilities.
 - The owner confirmed receiving a signup OTP after saving temporary Gmail SMTP settings. OTP acceptance and completed signup still need confirmation; never share OTPs or SMTP credentials in chat.
 - Last aggregate production count query on 20 December: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations, 0 company access requests, 0 jobs, and 0 applications. Counts cannot identify which account received or accepted the OTP.
 - **Release level remains controlled pilot.** Confirm OTP acceptance, then have a genuine employer submit a company request for manual review, publish a real job, and verify member application, employer notification, and resume preview. Verify account deletion/contact operations as well. Do not seed fake accounts or public listings.
@@ -19,13 +19,13 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready; latest observed deployment at 11:24 UTC was `dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX` on docs-only commit `b1068ecb9bc00f04e0150944cb26111d9cc75523` after PR #133. The latest application-code release is PR #130.
-- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` (PR #130).
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready; latest production deployment is `dpl_G988avuyCHDGKDuS7aQ5tPHcBzra` on application commit `bedfabc8a7eda6519f795434267fdc758883fc43` (PR #135).
+- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `bedfabc8a7eda6519f795434267fdc758883fc43` (PR #135).
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
-- **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:38 UTC. All 21 application HTML pages and 25 referenced local JS/CSS assets returned HTTP 200 at 11:31 UTC, and `/api/ready` returned HTTP 200 with database readiness. Render application/request logs for the preceding hour contained no error/fatal entries in the earlier 10:30 UTC check. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
-- **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. Project checks on PR #130 passed JavaScript syntax and all 45 tests. Coverage includes aligned privacy-policy versions, manual company review safeguards, and atomic organization review route outcomes. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
+- **Health:** At 19:50 UTC, `/api/ready` returned HTTP 200 with database readiness; 17 application HTML pages and 24 referenced local JS/CSS assets passed the live smoke check. Vercel reported no runtime errors in the recent window. Supabase remains ACTIVE_HEALTHY.
+- **Automated checks:** CI runs JavaScript checks and backend Node tests. PR #135 passed syntax checks and all 46 tests, including real Chromium PDF rendering. The production dependency audit found no known vulnerabilities.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
-- **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
+- **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence; PR #135 is merged and live.
 
 Two older Render services (`aiconnectpro` and `aiconnectpro-1`) remain in the same workspace. Their recent deploy records show update failures and recent request-log checks found no traffic. They were left untouched because someone may still use their URLs. Confirm URL usage before suspending or deleting them.
 
@@ -69,9 +69,9 @@ This is enough to confirm that the product has real accounts and some member act
 ## Security and maintenance
 
 - **API route audit (26 Nov):** All inspected user-data routes require sign-in; admin routes also require the server-managed admin role. The unauthenticated legacy company-list endpoint was unused by current app pages and removed in PR #96. PR #103 validates owner paths before signing Capsule media, restricts account-media cleanup to the account owner, and checks ownership before deleting Capsule media. PR #105 restricts signed resume PDFs, export downloads, and deletion cleanup to the canonical path for each resume ID. Signup/login and health/readiness routes remain intentionally public.
-- Supabase security advisor rechecked on 2026-11-26 reports 19 public tables with RLS enabled but no policies; `profile_private_details` has four policies. A read-only catalog query confirms `anon` and `authenticated` have no SELECT, INSERT, UPDATE, or DELETE table privileges, so app data access remains through the protected backend. All three media buckets (`profile-photos`, `reel-media`, `resumes`) are private; profile-photo and Reel storage policies restrict authenticated direct operations to the matching `auth.uid()` folder, while resume PDFs are accessed by backend routes. Do not add direct browser table access without designing and testing owner-specific RLS policies. A catalog review confirmed member-owned profile, connection, messaging, post, and report rows cascade on Auth user deletion; reviewed organizations block deletion and attribution fields are set null. No destructive account deletion was run in production.
+- Supabase's security advisor reports 19 public tables with RLS enabled but no policies. A fresh read-only catalog query on 20 December confirmed RLS on all 20 public tables and grants only to `service_role`; `anon` and `authenticated` have no table privileges, so app data access remains through the protected backend. The no-policy advisories fit this backend-only access model.
 - Leaked-password protection remains disabled because it is reported unavailable on the current Supabase Free plan.
-- Supabase's performance advisor rechecked on 2026-11-26 reports 16 unindexed foreign keys and 13 unused indexes. At current low data volume these are informational; do not drop indexes or change production schema without query-plan review and a tested migration.
+- Supabase's performance advisor rechecked on 20 December reports 16 unindexed foreign keys and 13 unused indexes.
 - Keep the Supabase service-role key on the backend only. Never paste credentials or secret values into chat.
 
 ## No-cost operating rule
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-20: Vercel deployment `dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX` was Ready on docs-only commit `b1068ecb9bc00f04e0150944cb26111d9cc75523` at 11:24 UTC; Render deploy `dep-dcjqvr67bikc73fcbe50` is live on application-code commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`. All 21 application HTML pages, 25 referenced local JS/CSS assets, and `/api/ready` returned HTTP 200 in the 11:31 UTC direct live smoke check. PR #130 CI passed JavaScript checks and all 45 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP; acceptance remains unconfirmed.
+- Production rechecked on 2026-12-20 at 19:50 UTC: Vercel deployment `dpl_G988avuyCHDGKDuS7aQ5tPHcBzra` is Ready and Render deploy `dep-dck32n67bikc73fmadug` is live on commit `bedfabc8a7eda6519f795434267fdc758883fc43`. Smoke check passed for 17 pages, 24 assets, and backend database readiness. PR #135 CI passed JavaScript checks and all 46 backend tests. Aggregate counts: 6 Auth users (5 confirmed), 4 profiles, and 0 organizations, requests, jobs, or applications. The owner confirmed OTP delivery; acceptance remains unconfirmed.
