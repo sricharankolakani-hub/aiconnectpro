@@ -19,5 +19,11 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Activate the Render Yarn version
+        run: corepack prepare yarn@1.22.22 --activate
+      - name: Install backend dependencies from the lockfile
+        working-directory: backend
+        run: yarn install --frozen-lockfile
       - name: Check frontend and backend JavaScript
-        run: npm test --prefix backend
+        working-directory: backend
+        run: yarn test
