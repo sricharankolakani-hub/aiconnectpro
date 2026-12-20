@@ -6,8 +6,9 @@ const Module = require('node:module');
 
 const routePath = require.resolve('../routes/admin');
 
-function makeSupabase({ request, rpcResult = { data: request, error: null } }) {
-  const calls = { rpc: [], from: [], upsert: [] };
+function makeSupabase({ request, rpcResult = { data: request, error: null }, updateResult } = {}) {
+  const calls = { rpc: [], from: [], upsert: [], update: [] };
+  let hasUpdate = false;
   const supabase = {
     calls,
     from(table) {
@@ -15,7 +16,10 @@ function makeSupabase({ request, rpcResult = { data: request, error: null } }) {
       return {
         select() { return this; },
         eq() { return this; },
-        maybeSingle: async () => ({ data: request, error: null }),
+        update(values) { calls.update.push({ table, values }); hasUpdate = true; return this; },
+        maybeSingle: async () => hasUpdate
+          ? (updateResult || { data: { ...request, status: 'rejected' }, error: null })
+          : ({ data: request, error: null }),
         upsert: async (...args) => {
           calls.upsert.push({ table, args });
           return { error: null };
@@ -125,4 +129,38 @@ test('an administrator cannot review their own organization request', async () =
   assert.equal(result.body.error, 'cannot_review_own_request');
   assert.deepEqual(supabase.calls.rpc, []);
   assert.deepEqual(supabase.calls.upsert, []);
+});
+
+
+test('legacy request approval requires the organization verification flow', async () => {
+  const legacyRequest = { ...pendingOrganizationRequest, organization_id: null };
+  const supabase = makeSupabase({ request: legacyRequest });
+
+  const result = await review(supabase);
+
+  assert.equal(result.status, 409);
+  assert.equal(result.body.error, 'organization_review_required');
+  assert.deepEqual(supabase.calls.rpc, []);
+  assert.deepEqual(supabase.calls.update, []);
+  assert.deepEqual(supabase.calls.upsert, []);
+});
+
+test('legacy request rejection can close the request without granting employer access', async () => {
+  const legacyRequest = { ...pendingOrganizationRequest, organization_id: null };
+  const supabase = makeSupabase({ request: legacyRequest });
+
+  const result = await review(supabase, { decision: 'rejected' });
+
+  assert.equal(result.status, 200);
+  assert.equal(result.body.request.status, 'rejected');
+  assert.equal(supabase.calls.rpc.length, 0);
+  assert.deepEqual(supabase.calls.update, [{
+    table: 'company_access_requests',
+    values: {
+      status: 'rejected',
+      reviewed_at: supabase.calls.update[0]?.values.reviewed_at,
+      reviewed_by: 'admin-1'
+    }
+  }]);
+  assert.equal(supabase.calls.upsert.length, 1);
 });
