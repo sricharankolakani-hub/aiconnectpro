@@ -26,13 +26,15 @@ async function htmlToPdfBuffer(html, options = {}) {
     const page = await browser.newPage();
     // set a generous timeout; caller can set shorter if desired
     await page.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
-    const pdfBuffer = await page.pdf({
+    const pdfBytes = await page.pdf({
       format: options.format || 'A4',
       printBackground: options.printBackground !== false, // default true
       margin: options.margin || { top: '20mm', bottom: '20mm', left: '15mm', right: '15mm' },
       preferCSSPageSize: true
     });
-    return pdfBuffer;
+    // Puppeteer 24+ returns Uint8Array; keep this service's Buffer contract for
+    // Supabase Storage and other Node callers.
+    return Buffer.from(pdfBytes);
   } finally {
     try { await browser.close(); } catch (e) { /* ignore close errors */ }
   }
