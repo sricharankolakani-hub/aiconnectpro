@@ -9,10 +9,9 @@ The deployed application is available for a controlled pilot. Core pages and bac
 
 ## Production evidence
 
-- Latest production verification on 20 December 2026: Vercel deployment `dpl_FfhiZLoBsJQhQGF1eRDhjiFdcNmY` is Ready on main commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`. Render deployment `dep-dcjqvr67bikc73fcbe50` is live on the same commit on the Free plan.
-- Production `/api/ready` returned HTTP 200 with database readiness at 10:38 UTC after the latest deployment.
-- PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions run #361 passed the project check and all 45 backend tests, including legacy request approval/rejection coverage.
-- All 21 application HTML pages had returned HTTP 200 in the 20 December pre-merge smoke check. PR #130 changes backend review handling and tests; the deployed post-merge readiness check passed.
+- Production verification on 20 December 2026 at 11:21 UTC: latest Vercel production deployment observed was Ready (`dpl_98U8TFbY2SpjxuwpFgrXuSVTwoon`, docs-only commit after PR #132). The latest application-code change remains PR #130. Render is live on backend commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` on the Free plan.
+- A post-merge live check returned HTTP 200 for all 21 HTML files present in `frontend/` and HTTP 200 from `/api/ready` with database readiness.
+- PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions run #361 passed JavaScript checks and all 45 backend tests, including legacy request approval/rejection coverage.
 - Supabase project `yrjkkmvrmiieqozuvbqp` remains ACTIVE_HEALTHY. The atomic company-review function remains SECURITY INVOKER and service-role only.
 - Company request and job application notifications are implemented; production has no organizations, requests, jobs, or applications to verify the real employer lifecycle with.
 
