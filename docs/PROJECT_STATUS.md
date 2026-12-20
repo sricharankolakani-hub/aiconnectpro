@@ -1,6 +1,6 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-12-19 21:59 UTC (Asia/Kolkata)
+Last reviewed: 2026-12-20 10:26 UTC (Asia/Kolkata)
 
 ### Latest production verification (19 December 2026)
 
@@ -19,11 +19,11 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready. The current application-code baseline is commit `50f22fe93266a702b951e25e779e41775b82a09a` (PR #119; route safeguard tests); the latest deployment also includes a documentation-only status update.
-- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The current application deployment is commit `50f22fe93266a702b951e25e779e41775b82a09a`.
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready. Current production commit is `7d42d58ecaa4b052ab5d762aa25ed38c7932b7e5` (PR #126). The latest production deployment is Ready.
+- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `7d42d58ecaa4b052ab5d762aa25ed38c7932b7e5`.
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
 - **Health:** Checked 2026-12-19 21:05 UTC: production `/api/ready` returned HTTP 200 with database readiness. Render application/request logs for the preceding hour contained no error/fatal entries. The post-merge production smoke run [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) passed on 2026-12-19: 17 pages, 24 local JS/CSS assets, and database readiness. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
-- **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. The latest check on PR #124 passed JavaScript syntax for 68 files and all 40 tests. Coverage includes aligned privacy-policy versions and manual company review safeguards for pending status, GSTIN fail-closed behavior, invalid inputs, duplicate requests, and rollback. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
+- **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. Project checks on PR #127 passed JavaScript syntax for 68 files and all 43 tests. Coverage includes aligned privacy-policy versions, manual company review safeguards, and atomic organization review route outcomes. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
 - **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
 
@@ -57,7 +57,7 @@ This is enough to confirm that the product has real accounts and some member act
 
 ## Known limits and owner checks
 
-- **Email delivery:** The owner confirmed receiving a signup OTP through temporary Gmail SMTP on 2026-12-19. PR #122 fixed a mismatch between the signup page's current privacy-policy version and the shared signup function. The fix is live; code acceptance and completed signup still need browser confirmation. Aggregate Auth counts cannot identify the test account. Gmail SMTP is a temporary pilot setup. Never share OTPs or SMTP credentials in chat.
+- **Email delivery:** The owner confirmed receiving a signup OTP through temporary Gmail SMTP on 2026-12-20. PR #122 fixed a mismatch between the signup page's current privacy-policy version and the shared signup function. The fix is live; code acceptance and completed signup still need browser confirmation. Aggregate Auth counts cannot identify the test account. Gmail SMTP is a temporary pilot setup. Never share OTPs or SMTP credentials in chat.
 - **Phone OTP:** Not configured because no SMS provider is connected and no paid subscription is authorized.
 - **Automated company verification:** No GST verification provider is configured; review remains manual.
 - **Calls:** No reliable calling service or TURN relay is configured.
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-19: Vercel is Ready and includes the signup consent-version fix; Render deploy `dep-dcjfs6m7bikc73f2dvlg` is live on Free at commit `f3e5c56f321a37d92d55fdb79f65b146a0d9d44c`; Supabase is ACTIVE_HEALTHY. `/api/ready` returned HTTP 200 with database readiness at 21:59 UTC. CI passed JavaScript checks for 68 files and all 40 tests; all 21 app HTML pages returned HTTP 200. The owner confirms receiving the signup OTP; acceptance is not yet confirmed.
+- Production rechecked on 2026-12-19: Vercel is Ready and includes the signup consent-version fix; Render deploy `dep-dcjfs6m7bikc73f2dvlg` is live on Free at commit `f3e5c56f321a37d92d55fdb79f65b146a0d9d44c`; Supabase is ACTIVE_HEALTHY. `/api/ready` returned HTTP 200 with database readiness at 21:59 UTC. CI passed JavaScript checks for 68 files and all 40 tests; all 21 app HTML pages returned HTTP 200. The owner confirmed receiving the signup OTP again on 2026-12-20; acceptance is not yet confirmed.
