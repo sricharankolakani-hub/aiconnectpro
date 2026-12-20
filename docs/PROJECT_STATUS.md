@@ -1,14 +1,14 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-12-19 21:59 UTC (Asia/Kolkata)
+Last reviewed: 2026-12-20 10:38 UTC (Asia/Kolkata)
 
 ### Latest production verification (20 December 2026)
 
-- Vercel production deployment `dpl_5conSR3w8H6NuDvkx4EhKt34rqAv` is Ready on main commit `bbffa27908eb0c6b3482bb467c63895b7ad9b965`; the production home page and all 21 HTML pages returned HTTP 200. Production `/api/ready` returned HTTP 200 with database readiness at 10:30 UTC.
-- Render deployment `dep-dcjqqls9v7es73arhhkg` is live on commit `219ad14f3468cc391277cb99a92aa440a77d7107` on the Free plan. PR #126 makes organization request, organization verification status, and owner membership status update in one database transaction. The additive Supabase function is SECURITY INVOKER and executable only by `service_role`; catalog checks confirmed anon/authenticated cannot execute it.
-- Signup OTP delivery is confirmed again by the owner on 20 December. The input accepts 6–10 digit codes. OTP acceptance and completed signup still need confirmation; never share OTPs or SMTP credentials in chat.
-- Aggregate production counts on 20 December: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations, 0 company access requests, 0 jobs, and 0 applications. Counts cannot identify which account received or accepted the OTP.
-- Project checks passed on PR #127: JavaScript syntax for 68 files and 43 backend tests, including atomic company-review route coverage. This is mocked test evidence, not a real employer workflow test.
+- Vercel production deployment `dpl_FfhiZLoBsJQhQGF1eRDhjiFdcNmY` is Ready on main commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`. Render deployment `dep-dcjqvr67bikc73fcbe50` is live on the same commit on the Free plan.
+- Production `/api/ready` returned HTTP 200 with database readiness at 10:38 UTC after the latest deployment. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
+- PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions project check #361 passed JavaScript checks and all 45 backend tests. This is automated test evidence, not a real employer workflow test.
+- The owner confirmed receiving a signup OTP after saving temporary Gmail SMTP settings. OTP acceptance and completed signup still need confirmation; never share OTPs or SMTP credentials in chat.
+- Last aggregate production count query on 20 December: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations, 0 company access requests, 0 jobs, and 0 applications. Counts cannot identify which account received or accepted the OTP.
 - **Release level remains controlled pilot.** Confirm OTP acceptance, then have a genuine employer submit a company request for manual review, publish a real job, and verify member application, employer notification, and resume preview. Verify account deletion/contact operations as well. Do not seed fake accounts or public listings.
 
 ## Product direction
@@ -20,10 +20,10 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 ## Production status
 
 - **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready. Current production commit is `bbffa27908eb0c6b3482bb467c63895b7ad9b965` (PR #128). The latest production deployment is Ready.
-- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `219ad14f3468cc391277cb99a92aa440a77d7107` (PR #127).
+- **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` (PR #130).
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
-- **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:30 UTC. All 21 application HTML pages returned HTTP 200. Render application/request logs for the preceding hour contained no error/fatal entries. The direct production page check on 2026-12-20 passed for all 21 application HTML pages, and `/api/ready` returned HTTP 200 with database readiness. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
-- **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. Project checks on PR #127 passed JavaScript syntax for 68 files and all 43 tests. Coverage includes aligned privacy-policy versions, manual company review safeguards, and atomic organization review route outcomes. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
+- **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:38 UTC. All 21 application HTML pages returned HTTP 200. Render application/request logs for the preceding hour contained no error/fatal entries. The direct production page check on 2026-12-20 passed for all 21 application HTML pages, and `/api/ready` returned HTTP 200 with database readiness. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
+- **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. Project checks on PR #130 passed JavaScript syntax and all 45 tests. Coverage includes aligned privacy-policy versions, manual company review safeguards, and atomic organization review route outcomes. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
 - **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
 
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-20: Vercel is Ready on commit `bbffa27908eb0c6b3482bb467c63895b7ad9b965`; Render deploy `dep-dcjqqls9v7es73arhhkg` is live on the Free plan at commit `219ad14f3468cc391277cb99a92aa440a77d7107`. All 21 application HTML pages and `/api/ready` returned HTTP 200. PR #127 CI passed JavaScript checks for 68 files and all 43 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP; acceptance remains unconfirmed.
+- Production rechecked on 2026-12-20: Vercel is Ready on commit `bbffa27908eb0c6b3482bb467c63895b7ad9b965`; Render deploy `dep-dcjqqls9v7es73arhhkg` is live on the Free plan at commit `219ad14f3468cc391277cb99a92aa440a77d7107`. All 21 application HTML pages and `/api/ready` returned HTTP 200. PR #127 CI passed JavaScript checks for 68 files and all 43 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP on 20 December; acceptance remains unconfirmed.

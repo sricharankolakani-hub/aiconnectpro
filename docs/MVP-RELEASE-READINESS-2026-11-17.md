@@ -1,6 +1,6 @@
 # AIConnectPro MVP release readiness
 
-**Snapshot date:** 26 November 2026 (Asia/Kolkata)  
+**Snapshot date:** 20 December 2026 (Asia/Kolkata)  
 **Scope:** Current production MVP, using existing no-cost services.
 
 ## Current result
@@ -9,38 +9,31 @@ The deployed application is available for a controlled pilot. Core pages and bac
 
 ## Production evidence
 
-- Monitoring on 23 November found no Vercel runtime error clusters in the prior seven days, no Render application error logs in the prior 24 hours, and no open GitHub issues or pull requests before this release.
-- The latest production code release on Vercel is **READY** at commit `52997975cf6f8e6c2f0d7807f485df288e6ca0f8`, including owner-scoped profile, Capsule, and resume media safeguards, account-media cleanup checks, signup consent, and legacy endpoint fixes.
-- Render service `aiconnectpro-backend` is **live** on the free plan at backend application commit `52997975cf6f8e6c2f0d7807f485df288e6ca0f8`.
-- Supabase project `yrjkkmvrmiieqozuvbqp` is **ACTIVE_HEALTHY**.
-- Platform state rechecked 26 November: Vercel is READY and Render's backend deploy is live on the Free plan at PR #105's commit; Supabase is ACTIVE_HEALTHY. Production `/api/ready` returned HTTP 200 with database readiness. Signup, Settings, and privacy-policy pages returned HTTP 200.
-- The latest GitHub Actions workflow on PR #105 ran `npm test --prefix backend` successfully: JavaScript checks passed for 65 files and all 31 backend Node tests passed. Coverage includes the protected AI assistant endpoint and input policy, canonical resume PDF path checks for signing/export/deletion, secure employer resume previews, verified-employer application-notification recipients, company review decision notifications, signup OTP input length, messaging receipts, readiness, account export, account-deletion safeguards, and owner-scoped profile/Capsule media paths. The deletion tests cover policy guards only; no destructive account deletion was run against production data.
-- The admin company-access page reports database connectivity separately from request-queue status. Access remains server-side admin protected.
-- New-application notifications reach active members of the verified organization and link directly to that opportunity in the applicant inbox. Company approval and rejection notifications reach the request owner and link to company access. Both supporting Supabase migrations are applied.
+- Latest production verification on 20 December 2026: Vercel deployment `dpl_FfhiZLoBsJQhQGF1eRDhjiFdcNmY` is Ready on main commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`. Render deployment `dep-dcjqvr67bikc73fcbe50` is live on the same commit on the Free plan.
+- Production `/api/ready` returned HTTP 200 with database readiness at 10:38 UTC after the latest deployment.
+- PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions run #361 passed the project check and all 45 backend tests, including legacy request approval/rejection coverage.
+- All 21 application HTML pages had returned HTTP 200 in the 20 December pre-merge smoke check. PR #130 changes backend review handling and tests; the deployed post-merge readiness check passed.
+- Supabase project `yrjkkmvrmiieqozuvbqp` remains ACTIVE_HEALTHY. The atomic company-review function remains SECURITY INVOKER and service-role only.
+- Company request and job application notifications are implemented; production has no organizations, requests, jobs, or applications to verify the real employer lifecycle with.
 
 ## Current production data snapshot
 
-Read-only counts captured on 23 November 2026:
+Read-only aggregate counts checked on 20 December 2026:
 
 | Item | Count |
 | --- | ---: |
-| Auth users | 6 (5 email-confirmed; 1 awaiting email confirmation) |
-| Profiles | 3 |
+| Auth users | 6 (5 email-confirmed at the time of the query) |
+| Profiles | 4 |
 | Organizations | 0 |
 | Employer requests | 0 |
 | Jobs | 0 |
 | Applications | 0 |
-| Conversations | 1 |
-| Messages | 20 |
-| Capsules | 3 |
 
-The product has no employer or job inventory yet. Do not create synthetic public listings; onboard a real employer and review its company evidence manually.
-
-A limited aggregate recheck on 26 November returned 6 Auth users (5 email-confirmed, 1 awaiting confirmation), 0 organizations, 0 employer requests, 0 jobs, 0 applications, and 3 Capsules. This query returned no personal identifiers and cannot establish whether the pending account is the owner's OTP test.
+The owner subsequently confirmed receiving the signup OTP. The aggregate counts cannot identify the account or show whether its code has been accepted. No synthetic public listings were created; the project still needs a genuine employer and job to verify the full marketplace lifecycle.
 
 ## Ready for a controlled pilot
 
-- Member email/password and Google sign-in flows are present. The owner reports saving temporary Gmail SMTP settings and has confirmed receiving a signup OTP. That confirms delivery for the reported test; code acceptance and completion of signup still need browser confirmation. A CI regression test protects the signup page's 6–10 digit range, including 8-digit codes. Signup, Google OAuth, and the backend signup endpoint now record/validate version `2026-11-02`, matching the published policy effective date (PR #98). Current aggregate counts show one account awaiting email confirmation, but cannot identify whether it is the test account. Complete the OTP step in the browser; never share the code in chat.
+- Member email/password and Google sign-in flows are present. The owner reports saving temporary Gmail SMTP settings and has confirmed receiving a signup OTP on 20 December. That confirms delivery for the reported test; code acceptance and completion of signup still need browser confirmation. A CI regression test protects the signup page's 6–10 digit range, including 8-digit codes. Signup, Google OAuth, and the backend signup endpoint now record/validate version `2026-11-02`, matching the published policy effective date (PR #98). Current aggregate counts show one account awaiting email confirmation, but cannot identify whether it is the test account. Complete the OTP step in the browser; never share the code in chat.
 - Profile, resume, connections, messaging, Capsules, and employer access pages are deployed. Verified employers can open an applicant’s attached resume from the inbox, subject to a server-side check that it belongs to an application for their own listing. Active members of the verified organization receive an alert when an application arrives.
 - Company request owners receive in-app alerts when an administrator approves or rejects their request.
 - Account exports include notifications and organization records created by the member; this received a regression test in PR #75.
@@ -52,7 +45,7 @@ A limited aggregate recheck on 26 November returned 6 Auth users (5 email-confir
 
 ## Remaining launch gates
 
-1. **Email verification:** OTP delivery is confirmed for the owner's reported signup test after Gmail SMTP configuration. The signup's OTP acceptance and resulting signed-in state still need confirmation in the browser; the owner should enter the code without sharing it. Delivery to an unrelated public address has not been separately checked. Gmail SMTP is a temporary pilot setup.
+1. **Email verification:** OTP delivery is confirmed for the owner's reported signup test after Gmail SMTP configuration (20 December). The signup's OTP acceptance and resulting signed-in state still need confirmation in the browser; the owner should enter the code without sharing it. Delivery to an unrelated public address has not been separately checked. Gmail SMTP is a temporary pilot setup.
 2. **Mobile OTP:** Not enabled because no SMS provider is configured and the owner has no budget for paid services. Signup copy explains the limitation. Revisit only when a no-cost provider or budget is available.
 3. **Real employer supply:** No company requests, organizations, or jobs exist in production. Invite a genuine employer, review the company documents, approve the organization, then publish a real listing.
 4. **Privacy and account operations:** The policy page is deployed. Before broad public launch, verify the published retention/deletion process and provide users a working account deletion/contact route.
@@ -71,10 +64,10 @@ A limited aggregate recheck on 26 November returned 6 Auth users (5 email-confir
 - [x] Production pages resolve and are served over HTTPS.
 - [x] Backend liveness and database readiness return healthy.
 - [x] Production frontend, backend, and database are active.
-- [x] Automated project checks pass for readiness, account export, account-deletion safeguards, OTP input length, employer resume access, application notifications, and company review notifications (CI runs `npm test --prefix backend`; all 31 backend tests and JavaScript checks passed on PR #105).
+- [x] Automated project checks pass for readiness, account export, account-deletion safeguards, OTP input length, employer resume access, application notifications, and company review notifications (CI runs `npm test --prefix backend`; all 45 backend tests and JavaScript checks passed on PR #130).
 - [x] Application and company-review notification migrations are applied; corresponding code is live on Vercel and Render.
 - [x] Owner confirms receiving the signup OTP after configuring temporary Gmail SMTP; the signup and OAuth consent version now matches the published policy.
-- [ ] Owner submits the code in the signup page and confirms the new account reaches its signed-in state.
+- [ ] Owner submits the received code in the signup page and confirms the new account reaches its signed-in state.
 - [ ] A real employer submits a request and is manually reviewed.
 - [ ] A real job is published and its listing/application flow is checked, including notification and resume preview.
 - [ ] Owner verifies deletion/contact operations before inviting a broad public audience.
