@@ -81,41 +81,10 @@ router.patch('/company-access-requests/:id', async (req, res) => {
     return res.status(403).json({ error: 'cannot_review_own_request' });
   }
 
-  if (decision === 'approved' && !request.organization_id) {
-    const { data: authData, error: userError } = await supabase.auth.admin.getUserById(request.requester_id);
-    if (userError || !authData?.user) return res.status(404).json({ error: 'requester_not_found' });
-
-    const user = authData.user;
-    const metadata = user.app_metadata || {};
-    const roles = Array.isArray(metadata.roles) ? metadata.roles : [];
-    const nextRoles = [...new Set([...roles, 'company'])];
-    const { error: roleError } = await supabase.auth.admin.updateUserById(user.id, {
-      app_metadata: { ...metadata, roles: nextRoles }
-    });
-    if (roleError) {
-      console.error('Company role grant failed', roleError);
-      return res.status(500).json({ error: 'company_access_grant_failed' });
-    }
-
-    const { data: currentProfile, error: profileReadError } = await supabase
-      .from('profiles')
-      .select('full_name')
-      .eq('id', user.id)
-      .maybeSingle();
-    if (profileReadError) return res.status(500).json({ error: 'company_profile_update_failed' });
-
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .upsert({
-        id: user.id,
-        role: 'company',
-        full_name: currentProfile?.full_name || user.user_metadata?.full_name || user.user_metadata?.name || null,
-        company_name: request.company_name
-      }, { onConflict: 'id' });
-    if (profileError) {
-      console.error('Approved company profile update failed', profileError);
-      return res.status(500).json({ error: 'company_profile_update_failed' });
-    }
+  // Legacy requests without an organization cannot grant employer access.
+  // Require resubmission through the organization evidence and manual-review flow.
+  if (!request.organization_id && decision === 'approved') {
+    return res.status(409).json({ error: 'organization_review_required' });
   }
 
   let updated;
