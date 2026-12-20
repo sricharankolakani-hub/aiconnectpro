@@ -1,11 +1,11 @@
 # AIConnectPro project status and no-cost roadmap
 
-Last reviewed: 2026-12-20 11:21 UTC (Asia/Kolkata)
+Last reviewed: 2026-12-20 11:31 UTC (Asia/Kolkata)
 
 ### Latest production verification (20 December 2026)
 
-- Latest Vercel production deployment observed at 11:21 UTC was Ready (`dpl_98U8TFbY2SpjxuwpFgrXuSVTwoon`, docs-only commit after PR #132). The latest application-code change remains PR #130. Render deploy `dep-dcjqvr67bikc73fcbe50` is live on backend commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` on the Free plan.
-- At 11:21 UTC, a live check returned HTTP 200 for all 21 HTML files in `frontend/`; production `/api/ready` returned HTTP 200 with database readiness. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
+- Latest Vercel production deployment observed at 11:24 UTC was Ready (`dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX`, docs-only commit after PR #133). The latest application-code change remains PR #130. Render deploy `dep-dcjqvr67bikc73fcbe50` is live on backend commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` on the Free plan.
+- At 11:31 UTC, a direct live smoke check returned HTTP 200 for all 21 HTML files present in `frontend/`, all 25 referenced local JS/CSS assets, and `/api/ready` with database readiness. Supabase project `yrjkkmvrmiieqozuvbqp` is ACTIVE_HEALTHY.
 - PR #130 prevents legacy employer requests without an organization from granting company posting access. GitHub Actions project check #361 passed JavaScript checks and all 45 backend tests. This is automated test evidence, not a real employer workflow test.
 - The owner confirmed receiving a signup OTP after saving temporary Gmail SMTP settings. OTP acceptance and completed signup still need confirmation; never share OTPs or SMTP credentials in chat.
 - Last aggregate production count query on 20 December: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations, 0 company access requests, 0 jobs, and 0 applications. Counts cannot identify which account received or accepted the OTP.
@@ -19,10 +19,10 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready; latest observed deployment at 11:21 UTC was a docs-only deployment after PR #132. The latest application-code release is PR #130.
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready; latest observed deployment at 11:24 UTC was `dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX` on docs-only commit `b1068ecb9bc00f04e0150944cb26111d9cc75523` after PR #133. The latest application-code release is PR #130.
 - **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` (PR #130).
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
-- **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:38 UTC. All 21 application HTML pages returned HTTP 200 at 11:21 UTC, and `/api/ready` returned HTTP 200 with database readiness. Render application/request logs for the preceding hour contained no error/fatal entries in the earlier 10:30 UTC check. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
+- **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:38 UTC. All 21 application HTML pages and 25 referenced local JS/CSS assets returned HTTP 200 at 11:31 UTC, and `/api/ready` returned HTTP 200 with database readiness. Render application/request logs for the preceding hour contained no error/fatal entries in the earlier 10:30 UTC check. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
 - **Automated checks:** CI runs `npm test --prefix backend`, which checks project JavaScript and runs the backend Node tests. Project checks on PR #130 passed JavaScript syntax and all 45 tests. Coverage includes aligned privacy-policy versions, manual company review safeguards, and atomic organization review route outcomes. These tests use mocked dependencies and do not write production data. The post-merge production smoke workflow [#50538181051](https://github.com/sricharankolakani-hub/aiconnectpro/actions/runs/50538181051) covers 17 pages, 24 local JS/CSS assets, and backend database readiness.
 - **Notifications:** New applications notify active members of the verified organization and link to the relevant job in its protected applicant inbox. Company request approval and rejection also notify the requester and link to the company access page. Migrations for these events are applied.
 - **Release evidence:** See [MVP release readiness snapshot](MVP-RELEASE-READINESS-2026-11-17.md) for current deployment, test, production data, and launch-gate evidence.
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-20: Vercel is Ready on commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`; Render deploy `dep-dcjqvr67bikc73fcbe50` is live on the Free plan on the same commit. All 21 application HTML pages and `/api/ready` returned HTTP 200 in the 11:21 UTC post-merge live check. PR #130 CI passed JavaScript checks and all 45 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP; acceptance remains unconfirmed.
+- Production rechecked on 2026-12-20: Vercel deployment `dpl_Ec6suxYkWGsuiupDNPbmBYaX84sX` was Ready on docs-only commit `b1068ecb9bc00f04e0150944cb26111d9cc75523` at 11:24 UTC; Render deploy `dep-dcjqvr67bikc73fcbe50` is live on application-code commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`. All 21 application HTML pages, 25 referenced local JS/CSS assets, and `/api/ready` returned HTTP 200 in the 11:31 UTC direct live smoke check. PR #130 CI passed JavaScript checks and all 45 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP; acceptance remains unconfirmed.
