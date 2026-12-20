@@ -19,7 +19,7 @@ The live product name remains AIConnectPro. Do not rename the product or change 
 
 ## Production status
 
-- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready. Current production commit is `bbffa27908eb0c6b3482bb467c63895b7ad9b965` (PR #128). The latest production deployment is Ready.
+- **Frontend:** Vercel production at https://aiconnectpro.vercel.app is Ready on commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` (PR #130). The latest production deployment is Ready.
 - **Backend:** Render service `aiconnectpro-backend`, Free plan, at https://aiconnectpro-backend.onrender.com. The latest live deployment is commit `e54d3400adbe9b48562b6823542111ba4b79a0ec` (PR #130).
 - **Database and authentication:** Supabase project `yrjkkmvrmiieqozuvbqp` is Active/Healthy in ap-southeast-1.
 - **Health:** Production `/api/ready` returned HTTP 200 with database readiness on 2026-12-20 10:38 UTC. All 21 application HTML pages returned HTTP 200. Render application/request logs for the preceding hour contained no error/fatal entries. The direct production page check on 2026-12-20 passed for all 21 application HTML pages, and `/api/ready` returned HTTP 200 with database readiness. Supabase security, performance, and health checks completed with no critical findings; leaked-password protection remains a Free-plan warning.
@@ -92,4 +92,4 @@ Keep work within the existing free allowances. Do not upgrade plans or add a pai
 - [README](../README.md).
 - [Employer and organization verification process](employer-organization-verification.md).
 - [MVP release readiness snapshot, 2026-11-17](MVP-RELEASE-READINESS-2026-11-17.md).
-- Production rechecked on 2026-12-20: Vercel is Ready on commit `bbffa27908eb0c6b3482bb467c63895b7ad9b965`; Render deploy `dep-dcjqqls9v7es73arhhkg` is live on the Free plan at commit `219ad14f3468cc391277cb99a92aa440a77d7107`. All 21 application HTML pages and `/api/ready` returned HTTP 200. PR #127 CI passed JavaScript checks for 68 files and all 43 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP on 20 December; acceptance remains unconfirmed.
+- Production rechecked on 2026-12-20: Vercel is Ready on commit `e54d3400adbe9b48562b6823542111ba4b79a0ec`; Render deploy `dep-dcjqvr67bikc73fcbe50` is live on the Free plan on the same commit. All 21 application HTML pages returned HTTP 200 in the 10:30 UTC pre-merge smoke check; `/api/ready` returned HTTP 200 at 10:38 UTC after deployment. PR #130 CI passed JavaScript checks and all 45 backend tests. Aggregate production counts: 6 Auth users (5 email-confirmed), 4 profiles, 0 organizations/requests/jobs/applications. The owner confirmed receiving a signup OTP; acceptance remains unconfirmed.
